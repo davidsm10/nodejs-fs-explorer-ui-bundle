@@ -9,13 +9,13 @@ This may be useful if you have an existing project that uses any of these librar
 ## Installation
 
 ```bash
-npm install nodejs-fs-explorer-ui
+npm install nodejs-fs-explorer-ui-bundle
 ```
 
 ## Usage
 
 ```javascript
-import mountNodeJsFsExplorer from "nodejs-fs-explorer-ui";
+import mountNodeJsFsExplorer from "nodejs-fs-explorer-ui-bundle";
 import fs from "@zenfs/core";
 
 mountNodeJsFsExplorer(container, fs, {
@@ -30,13 +30,13 @@ If you are not using npm or a bundler you can download the standalone prebuilt f
 <html>
   <head>
     <!-- Always use the .iife.js since it is minified and optimized for this use case -->
-    <script src="./nodejs-fs-explorer-ui.iife.js"></script>
+    <script src="./nodejs-fs-explorer-ui-bundle.iife.js"></script>
   </head>
   <body>
     <div id="explorer"></div>
 
     <script type="module">
-      import * as fs from "./zenfs/core.browser.min.js";
+      import * as fs from "./zenfs/esm/core.browser.min.js";
 
       const container = document.getElementById("explorer");
       // This function is exposed as a global variable when using the .iife.js prebuilt file

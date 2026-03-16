@@ -8,7 +8,7 @@ import type * as FS from "node:fs";
  */
 declare function mountNodeJsFsExplorer(
   container: HTMLElement,
-  FS: NodeJsFs,
+  fs: NodeJsFs,
   options?: FileExplorerOptions,
 ): void;
 

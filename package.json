@@ -1,26 +1,27 @@
 {
-  "name": "emscripten-fs-file-explorer-ui",
-  "version": "1.2.3",
-  "description": "File explorer UI for the Emscripten Filesystem",
+  "name": "nodejs-fs-explorer-ui",
+  "version": "0.1.0",
+  "description": "File explorer UI for the NodeJS Filesystem API",
   "keywords": [
-    "emscripten",
+    "nodejs",
     "filesystem",
     "fs",
     "explorer",
-    "UI"
+    "ui",
+    "browser"
   ],
   "author": {
-    "name": "DavidSM100",
-    "email": "davidsm@systemli.org"
+    "name": "davidsm10",
+    "email": "davidsm10@systemli.org"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/DavidSM100/emscripten-fs-file-explorer-ui"
+    "url": "https://github.com/davidsm10/nodejs-fs-explorer-ui"
   },
-  "bugs": "https://github.com/DavidSM100/emscripten-fs-file-explorer-ui/issues",
-  "homepage": "https://github.com/DavidSM100/emscripten-fs-file-explorer-ui",
+  "bugs": "https://github.com/davidsm10/nodejs-fs-explorer-ui/issues",
+  "homepage": "https://github.com/davidsm10/nodejs-fs-explorer-ui",
   "license": "LGPL-3.0-or-later",
-  "main": "dist/emscripten-fs-file-explorer-ui.js",
+  "main": "dist/nodejs-fs-explorer-ui.js",
   "types": "types.d.ts",
   "type": "module",
   "files": [
@@ -37,8 +38,10 @@
     "@lucide/svelte": "^0.525.0",
     "@sveltejs/vite-plugin-svelte": "^6.0.0",
     "@tsconfig/svelte": "^5.0.5",
-    "@types/emscripten": "^1.41.2",
     "@types/node": "^24.8.0",
+    "@zenfs/bundle": "1.0.0-date-2025.9.10",
+    "@zenfs/core": "^2.5.2",
+    "path-unified": "^0.2.0",
     "prettier": "^3.6.2",
     "prettier-plugin-svelte": "^3.4.0",
     "svelte": "^5.35.5",
@@ -48,7 +51,7 @@
   },
   "exports": {
     ".": {
-      "import": "./dist/emscripten-fs-file-explorer-ui.js",
+      "import": "./dist/nodejs-fs-explorer-ui.js",
       "types": "./types.d.ts"
     }
   }

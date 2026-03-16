@@ -1,1 +1,0 @@
-emcc test-script.c -o test-script.js -sFORCE_FILESYSTEM -sEXPORTED_RUNTIME_METHODS=FS -sEXPORT_ES6

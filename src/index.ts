@@ -1,20 +1,20 @@
 //@ts-nocheck
 import App from "./components/App.svelte";
-import type { FileExplorerOptions, EmscriptenFS } from "../types";
+import type { FileExplorerOptions, NodeJsFs } from "../types";
 
-interface EmscriptenFSExplorerElement extends HTMLElement {
-  FS: EmscriptenFS;
+interface NodeJsFsExplorerElement extends HTMLElement {
+  FS: NodeJsFs;
   options: FileExplorerOptions;
 }
 
-export default function mountEmscriptenFileExplorer(
+export default function mountNodeJsFsExplorer(
   container: HTMLElement,
-  FS: EmscriptenFS,
+  FS: NodeJsFs,
   options: FileExplorerOptions,
 ) {
   const elem = document.createElement(
-    "emscripten-fs-explorer",
-  ) as EmscriptenFSExplorerElement;
+    "nodejs-fs-explorer",
+  ) as NodeJsFsExplorerElement;
   elem.FS = FS;
   elem.options = options;
   container.append(elem);

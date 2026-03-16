@@ -1,18 +1,21 @@
 <script lang="ts">
   import { ArrowLeftIcon, SaveIcon } from "@lucide/svelte";
-  import { syncfs } from "../lib";
   import { editorOpened } from "../state.svelte";
-  import type { EmscriptenFS } from "../../types";
+  import type { NodeJsFs } from "../../types";
+  import { onMount } from "svelte";
 
-  let { FS }: { FS: EmscriptenFS } = $props();
-  let text = $state(FS.readFile(editorOpened.path!, { encoding: "utf8" }));
+  let { FS }: { FS: NodeJsFs } = $props();
+  let text = $state("");
   let saving = $state(false);
+
+  onMount(async () => {
+    text = await FS.promises.readFile(editorOpened.path!, { encoding: "utf8" });
+  });
 
   async function save() {
     saving = true;
-    FS.writeFile(editorOpened.path!, text);
     try {
-      await syncfs(FS);
+      await FS.promises.writeFile(editorOpened.path!, text);
     } catch (err) {
       console.log(err);
     } finally {

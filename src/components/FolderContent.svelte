@@ -1,13 +1,16 @@
 <script lang="ts">
   import Entry from "./Entry.svelte";
   import { onMount } from "svelte";
-  import { addFiles, syncfs } from "../lib";
+  import { addFiles } from "../lib";
   import { dirPath } from "../state.svelte";
-  import type { EmscriptenFS } from "../../types";
+  import type { NodeJsFs } from "../../types";
+  import type { Dirent } from "fs";
+
   let {
     FS,
-    dirContent,
-  }: { FS: EmscriptenFS; dirContent: globalThis.FS.FSNode[] } = $props();
+    dirData,
+    loadDirData,
+  }: { FS: NodeJsFs; dirData: Dirent[]; loadDirData: () => void } = $props();
 
   let dropZone: HTMLElement;
   onMount(() => {
@@ -31,9 +34,7 @@
     if (!dir.endsWith("/")) dir += "/";
     try {
       await addFiles(FS, dir, files);
-      await syncfs(FS);
-      dirPath.path = undefined;
-      dirPath.path = FS.cwd();
+      loadDirData();
     } catch (err) {
       console.log(err);
     }
@@ -45,9 +46,9 @@
   aria-label="Folder content"
   bind:this={dropZone}
 >
-  {#if dirContent.length > 0}
-    {#each dirContent as entry}
-      <Entry {FS} {entry} />
+  {#if dirData.length > 0}
+    {#each dirData as entry}
+      <Entry {FS} {entry} {loadDirData} />
     {/each}
   {:else}
     <div class="empty-info">

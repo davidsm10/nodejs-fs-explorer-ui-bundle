@@ -6,12 +6,13 @@
     FolderPlusIcon,
     XIcon,
   } from "@lucide/svelte";
-  import { addFiles, syncfs } from "../lib";
+  import { addFiles } from "../lib";
   import { tick } from "svelte";
   import { dirPath } from "../state.svelte";
-  import type { EmscriptenFS } from "../../types";
+  import type { NodeJsFs } from "../../types";
+  import { dirname, resolve } from "path-unified";
 
-  let { FS, dirParent }: { FS: EmscriptenFS; dirParent: string } = $props();
+  let { FS, loadDirData }: { FS: NodeJsFs; loadDirData: () => void } = $props();
 
   let newFolderNameEl: HTMLInputElement | undefined = $state(undefined);
   let showNewFolderDiv = $state(false);
@@ -21,8 +22,7 @@
   let folderCreationError: null | any = $state(null);
 
   function goBack() {
-    dirPath.path = dirParent;
-    FS.chdir(dirPath.path);
+    dirPath.path = dirname(dirPath.path!);
   }
 
   function importFiles() {
@@ -40,9 +40,7 @@
         }
         try {
           await addFiles(FS, dir, files);
-          await syncfs(FS);
-          dirPath.path = undefined;
-          dirPath.path = FS.cwd();
+          loadDirData();
         } catch (err) {
           console.log(err);
         }
@@ -55,14 +53,8 @@
 
   async function createFolder() {
     try {
-      FS.mkdir(folderName);
-      try {
-        await syncfs(FS);
-      } catch (err) {
-        console.log(err);
-      }
-      dirPath.path = undefined;
-      dirPath.path = FS.cwd();
+      await FS.promises.mkdir(resolve(dirPath.path!, folderName));
+      loadDirData();
       folderCreationError = null;
       folderName = "";
       showNewFolderDiv = false;

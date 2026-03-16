@@ -1,33 +1,26 @@
 # emscripten-fs-file-explorer-ui
 
-Standalone File Explorer UI for the [Emscripten](https://emscripten.org) virtual [filesystem](https://emscripten.org/docs/api_reference/Filesystem-API.html#filesystem-api) for using in the browser.
+Standalone File Explorer UI for the [NodeJS](https://nodejs.org) [filesystem](https://nodejs.org/docs/latest/api/fs.html) API for using in the browser, i.e. for browser libraries that implement the NodeJS FS API such as [zenfs](https://github.com/zen-fs/) and [memfs](https://github.com/streamich/memfs).
 
-This may be useful if you have an existing project that uses Emscripten, such as a game, you can add this to let users explore and modify the file system.
+This may be useful if you have an existing project that uses any of these libraries, you can add this to let users explore and modify the file system.
 
 ![File explorer screenshot](screenshots/Screenshot_2025-10-06_15-01-37.png)
 
 ## Installation
 
 ```bash
-npm install emscripten-fs-file-explorer-ui
+npm install nodejs-fs-explorer-ui
 ```
 
 ## Usage
 
 ```javascript
-import mountEmscriptenFileExplorer from "emscripten-fs-file-explorer-ui";
+import mountNodeJsFsExplorer from "nodejs-fs-explorer-ui";
+import fs from "@zenfs/core";
 
-async function main() {
-  const emscriptenScript = await import("emscripten-script.js");
-  const emscriptenModule = await emscriptenScript.default();
-
-  const container = document.getElementById("emscripten-explorer");
-
-  // Last param is the configuration options (Optional)
-  mountEmscriptenFileExplorer(container, emscriptenModule.FS, {
-    initialDir: "/home/web_user",
-  });
-}
+mountNodeJsFsExplorer(container, fs, {
+  initialDir: "/home",
+});
 ```
 
 If you are not using npm or a bundler you can download the standalone prebuilt files from the dist folder:
@@ -37,18 +30,18 @@ If you are not using npm or a bundler you can download the standalone prebuilt f
 <html>
   <head>
     <!-- Always use the .iife.js since it is minified and optimized for this use case -->
-    <script src="./emscripten-fs-file-explorer-ui.iife.js"></script>
+    <script src="./nodejs-fs-explorer-ui.iife.js"></script>
   </head>
   <body>
     <div id="explorer"></div>
 
     <script type="module">
-      const emscriptenScript = await import("./emscripten-script.js");
-      const emscriptenModule = await emscriptenScript.default();
+      import * as fs from "./zenfs/core.browser.min.js";
+
       const container = document.getElementById("explorer");
       // This function is exposed as a global variable when using the .iife.js prebuilt file
-      mountEmscriptenFileExplorer(container, emscriptenModule.FS, {
-        initialDir: "/home/web_user",
+      mountNodeJsFsExplorer(container, fs, {
+        initialDir: "/home",
       });
     </script>
   </body>
@@ -78,12 +71,6 @@ pnpm dev
 ```
 
 To test the build files you can start an http server and browse to the `test-build.html` file.
-
-Check the `emscripten` folder to see the source of the emscripten script we are using for testing, basically it is just a script that prints one sentence, we are using -sFORCE_FILESYSTEM to force file system support on it, this is the full command for building it (assuming emscripten is on your $PATH as `emcc` and you are located inside `emscripten` folder):
-
-```bash
-emcc test-script.c -o test-script.js -sFORCE_FILESYSTEM -sEXPORTED_RUNTIME_METHODS=FS -sEXPORT_ES6
-```
 
 ## License
 

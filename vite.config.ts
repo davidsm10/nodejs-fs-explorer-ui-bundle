@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [svelte()],
   build: {
     lib: {
-      name: "mountEmscriptenFileExplorer",
+      name: "mountNodeJsFsExplorer",
       entry: "src/index.js",
       formats: ["iife", "es"],
     },

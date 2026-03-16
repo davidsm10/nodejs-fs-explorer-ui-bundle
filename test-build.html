@@ -4,21 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark light" />
-    <script src="./dist/emscripten-fs-file-explorer-ui.iife.js"></script>
+    <script src="./dist/nodejs-fs-explorer-ui.iife.js"></script>
   </head>
   <body>
     <div id="fileExplorer"></div>
     <script type="module">
-      async function start() {
-        const emscripten = await import("./emscripten/test-script.js");
-        const module = await emscripten.default();
-        mountEmscriptenFileExplorer(
-          document.getElementById("fileExplorer"),
-          module.FS,
-        );
-      }
-
-      start();
+      import * as fs from "./node_modules/@zenfs/bundle/dist/esm/core.browser.min.js";
+      mountNodeJsFsExplorer(document.getElementById("fileExplorer"), fs);
     </script>
   </body>
 </html>

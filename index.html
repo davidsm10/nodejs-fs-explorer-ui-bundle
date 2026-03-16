@@ -8,16 +8,11 @@
   <body>
     <div id="app"></div>
     <script type="module">
-      import mountEmscriptenFileExplorer from "./src/index.js";
+      import mountNodeJsFsExplorer from "./src/index.js";
+      import fs from "@zenfs/core";
 
-      async function start() {
-        const emscripten = await import("./emscripten/test-script.js");
-        const module = await emscripten.default();
-        const container = document.getElementById("app");
-        mountEmscriptenFileExplorer(container, module.FS);
-      }
-
-      start();
+      const container = document.getElementById("app");
+      mountNodeJsFsExplorer(container, fs);
     </script>
   </body>
 </html>

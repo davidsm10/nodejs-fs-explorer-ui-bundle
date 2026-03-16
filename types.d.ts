@@ -1,18 +1,20 @@
+import type * as FS from "node:fs";
+
 /**
  *
  * @param container HTML element where to mount the file explorer
- * @param FS The Emscripten filesystem object
+ * @param FS The NodeJS filesystem object
  * @param options Configuration options
  */
-declare function mountEmscriptenFileExplorer(
+declare function mountNodeJsFsExplorer(
   container: HTMLElement,
-  FS: EmscriptenFS,
+  FS: NodeJsFs,
   options?: FileExplorerOptions,
 ): void;
 
-export type EmscriptenFS = typeof globalThis.FS;
+export type NodeJsFs = typeof FS;
 export interface FileExplorerOptions {
   initialDir?: string;
 }
 
-export default mountEmscriptenFileExplorer;
+export default mountNodeJsFsExplorer;

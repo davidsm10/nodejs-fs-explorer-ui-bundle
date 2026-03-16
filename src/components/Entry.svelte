@@ -9,31 +9,30 @@
     XIcon,
   } from "@lucide/svelte";
   import { dirPath, editorOpened } from "../state.svelte";
-  import { syncfs } from "../lib";
-  import type { EmscriptenFS } from "../../types";
+  import type { NodeJsFs } from "../../types";
+  import type { Dirent } from "fs";
+  import { resolve } from "path-unified/posix";
 
-  let { FS, entry }: { FS: EmscriptenFS; entry: globalThis.FS.FSNode } =
+  let { FS, entry, loadDirData }: { FS: NodeJsFs; entry: Dirent; loadDirData: () => void } =
     $props();
+  let path = resolve(dirPath.path!, entry.name);
 
   let actionsDialog: HTMLDialogElement;
   let deleteDialog: HTMLDialogElement;
 
   function onclick() {
-    if (FS.isDir(entry.mode)) {
-      const path = FS.getPath(entry);
+    if (entry.isDirectory()) {
       dirPath.path = path;
-      FS.chdir(path);
     }
-    if (FS.isFile(entry.mode)) {
-      const path = FS.getPath(entry);
+    if (entry.isFile()) {
       editorOpened.path = path;
     }
   }
 
-  function download() {
+  async function download() {
     const file = new Blob([
       //@ts-ignore
-      FS.readFile(FS.getPath(entry), { encoding: "binary" }),
+      await FS.promises.readFile(path),
     ]);
 
     const link = document.createElement("a");
@@ -51,13 +50,11 @@
 
   async function remove() {
     try {
-      FS.unlink(FS.getPath(entry));
+      await FS.promises.unlink(path);
     } catch (err) {
       console.log(err);
     }
-    await syncfs(FS);
-    dirPath.path = undefined;
-    dirPath.path = FS.cwd();
+    loadDirData();
     deleteDialog.close();
   }
 </script>
@@ -101,16 +98,16 @@
 
 <div class="container">
   <button {onclick}>
-    {#if FS.isDir(entry.mode)}
+    {#if entry.isDirectory()}
       <FolderIcon aria-label="Directory" />
-    {:else if FS.isFile(entry.mode)}
+    {:else if entry.isFile()}
       <FileIcon aria-label="File" />
-    {:else if FS.isLink(entry.mode)}
+    {:else if entry.isSymbolicLink()}
       <FileSymlink aria-label="Symlink" />
     {/if}
     {entry.name}
   </button>
-  {#if FS.isFile(entry.mode)}
+  {#if entry.isFile()}
     <button aria-label="More" onclick={() => actionsDialog.showModal()}>
       <MoreVerticalIcon />
     </button>

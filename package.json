@@ -16,10 +16,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/davidsm10/nodejs-fs-explorer-ui"
+    "url": "https://github.com/davidsm10/nodejs-fs-explorer-ui-bundle"
   },
-  "bugs": "https://github.com/davidsm10/nodejs-fs-explorer-ui/issues",
-  "homepage": "https://github.com/davidsm10/nodejs-fs-explorer-ui",
+  "bugs": "https://github.com/davidsm10/nodejs-fs-explorer-ui-bundle/issues",
+  "homepage": "https://github.com/davidsm10/nodejs-fs-explorer-ui-bundle",
   "license": "LGPL-3.0-or-later",
   "main": "dist/nodejs-fs-explorer-ui.js",
   "types": "types.d.ts",

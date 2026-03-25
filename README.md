@@ -1,4 +1,4 @@
-# emscripten-fs-file-explorer-ui
+# nodejs-fs-file-explorer-ui-bundle
 
 Standalone File Explorer UI for the [NodeJS](https://nodejs.org) [filesystem](https://nodejs.org/docs/latest/api/fs.html) API for using in the browser, i.e. for browser libraries that implement the NodeJS FS API such as [zenfs](https://github.com/zen-fs/) and [memfs](https://github.com/streamich/memfs).
 

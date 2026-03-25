@@ -6,6 +6,8 @@ This may be useful if you have an existing project that uses any of these librar
 
 This project bundles the svelte component from https://www.npmjs.com/package/nodejs-fs-explorer-ui to make it easily reusable without needing Svelte. If you are using Svelte you should use the Svelte component directly.
 
+Demo: https://nodejs-fs-explorer-ui-bundle.onrender.com/demo.html
+
 ![File explorer screenshot](screenshots/Screenshot_2025-10-06_15-01-37.png)
 
 ## Installation

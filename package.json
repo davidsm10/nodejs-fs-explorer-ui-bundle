@@ -1,14 +1,16 @@
 {
   "name": "nodejs-fs-explorer-ui-bundle",
   "version": "0.1.0",
-  "description": "Browser bundle files for the nodejs-fs-explorer-ui package",
+  "description": "File Explorer component for the NodeJS filesystem API, for using with zenfs, memfs, or similar nodejs fs browser implementations",
   "keywords": [
     "nodejs",
     "filesystem",
     "fs",
     "explorer",
     "ui",
-    "browser"
+    "browser",
+    "zenfs",
+    "memfs"
   ],
   "author": {
     "name": "davidsm10",
